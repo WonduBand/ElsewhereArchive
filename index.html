@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03070e">
+<title>Elsewhere — A photographic atlas</title>
+<meta name="description" content="Explore Patryk Stachowiak’s travel atlas by place and time. A preview with sample photography.">
+<link rel="icon" href="rose.svg"><link rel="preload" href="globe.jpg" as="image"><link rel="preload" href="fonts/caslon.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="earth.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
+<symbol id="tiles" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="3"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="collapse" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="launch" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+</defs></svg>
+<main id="atlas" class="screen">
+ <div id="map"><canvas id="earth" aria-label="Rotatable Earth at night. Select places using the journey timeline."></canvas>
+ <svg id="lines" aria-hidden="true"><path id="flight"/><path id="leader"/></svg>
+ <div id="pins"></div>
+ <button id="preview"><img id="mini" src="photos/1-small.jpg" alt=""><span>View journey <svg><use href="#launch"/></svg></span></button>
+ </div>
+ <div id="shade"></div>
+ <header><a class="wordmark" href="#atlas"><img src="rose.svg" alt="">Elsewhere</a>
+ <nav><a href="#atlas" aria-current="page">Atlas</a><a href="#journeys">Journeys</a><a href="#about">About</a></nav></header>
+ <section class="timeline" aria-label="Timeline"><div class="eyebrow">Sample journeys</div><div id="stops"></div></section>
+ <div class="coordinates"><svg><use href="#focus"/></svg><span id="coords"></span></div>
+ <div class="controls"><button id="reset" title="Recenter on selected journey" aria-label="Recenter on selected journey"><svg><use href="#focus"/></svg></button><button id="less" aria-label="Zoom out"><svg><use href="#minus"/></svg></button><button id="more" aria-label="Zoom in"><svg><use href="#plus"/></svg></button></div>
+ <div id="travel" role="status"></div>
+</main>
+<section class="screen" id="cover" hidden>
+ <img class="hero" alt="" id="coverPhoto"><div class="wash"></div>
+ <a href="#atlas" class="back"><svg><use href="#prev"/></svg> Atlas</a>
+ <div class="chapter"><div class="eyebrow" id="period"></div><h1 id="place"></h1></div>
+ <button id="enter">View photographs <svg><use href="#next"/></svg></button>
+</section>
+<section class="screen" id="viewer" hidden>
+ <div id="stage"></div>
+ <div class="bar top"><a href="#atlas" class="back"><svg><use href="#prev"/></svg> Atlas</a>
+ <div class="actions"><button id="grid" aria-label="All photographs"><svg><use href="#tiles"/></svg></button>
+ <button id="auto" aria-label="Play slideshow"><svg><use href="#play"/></svg></button>
+ <button id="expand" aria-label="Full screen"><svg><use href="#full"/></svg></button></div></div>
+ <div class="bar bottom"><div class="caption" aria-live="polite"><span id="count"></span><span id="scene"></span></div>
+ <div class="actions"><span id="continue" hidden></span><button id="prevPhoto" aria-label="Previous photograph"><svg><use href="#prev"/></svg></button><button id="nextPhoto" aria-label="Next photograph"><svg><use href="#next"/></svg></button></div></div>
+</section>
+<dialog id="panel" aria-labelledby="heading"><div class="panelHead"><h2 id="heading"></h2><button id="close" aria-label="Close"><svg><use href="#cross"/></svg></button></div><div id="contents"></div></dialog>
+</body></html>
